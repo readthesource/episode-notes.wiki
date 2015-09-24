@@ -12,13 +12,15 @@ Tim Oxley ([@timoxley](https://github.com/timoxley)) joins us to take us through
 ### Details 
 
 > 
-#### Code Repository
+#### Code Repositories
 - [Node.js]()
 - [Readable-stream]()
 
+>
 #### References
 - [streams handbook](https://github.com/substack/stream-handbook)
 
+>
 #### Files
 - _readStream.js
 
