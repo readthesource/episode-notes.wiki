@@ -13,15 +13,16 @@ Tim Oxley ([@timoxley](https://github.com/timoxley)) joins us to take us through
 
 > 
 #### Code Repositories
-- [Node.js]()
-- [Readable-stream]()
+- [Node.js](https://github.com/nodejs/node)
+- [Readable-stream](https://github.com/nodejs/readable-stream)
 
 >
 #### References
 - [streams handbook](https://github.com/substack/stream-handbook)
-
+- [Mississippi](https://github.com/maxogden/mississippi)
+- [Pumpify](https://github.com/mafintosh/pumpify)
 >
 #### Files
-- _readStream.js
+- [_readStream.js]()
 
 ### Notes
