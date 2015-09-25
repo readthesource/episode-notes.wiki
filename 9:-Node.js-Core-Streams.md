@@ -112,7 +112,7 @@ fs.createReadStream(filename)
 
 Streams vs Buffers
 
-![image](https://cloud.githubusercontent.com/assets/43438/10110410/9ce9552a-63ff-11e5-82b0-868ff0dbbee8.png)
+![image](https://cloud.githubusercontent.com/assets/43438/10110556/91426d5a-6400-11e5-8ec6-a3d83c24ce55.png)
 
 1. Streaming reading 800MB
 2. Streaming reading 300MB
