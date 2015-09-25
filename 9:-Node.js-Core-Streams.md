@@ -21,9 +21,6 @@ Tim Oxley ([@timoxley](https://github.com/timoxley)) joins us to take us through
 - [streams handbook](https://github.com/substack/stream-handbook)
 - [Mississippi](https://github.com/maxogden/mississippi)
 - [Pumpify](https://github.com/mafintosh/pumpify)
->
-#### Files
-- [_readStream.js]()
 
 ### Notes
-Tim resides in Singapore and is employed at [NodeSource](). He works with Node everyday and is very knowledgeable in Node Core and the JavaSCript community. Tim Spoke a bit on Streams on his podcast called [NodeUp]() which is what led us to recruit him.  
+Tim resides in Singapore and is employed at [NodeSource](https://nodesource.com/). He works with Node everyday and is very knowledgeable in Node Core and the JavaSCript community. Tim Spoke a bit on Streams on his podcast called [NodeUp](http://nodeup.com/) which is what led us to recruit him.  
