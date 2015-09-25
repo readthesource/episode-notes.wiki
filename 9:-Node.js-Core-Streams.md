@@ -47,17 +47,27 @@ fs.readFile(filename, 'utf8', (err, data) => {
 ### Read File with Buffering Demo
 
 ```
-cat data-0.txt
-node readfile-buffering.js data-0.txt
-cat transformed_data-0.txt
+> cat data-0.txt
+> node readfile-buffering.js data-0.txt
+> cat transformed_data-0.txt
 ```
 
 ```
-node readfile-buffering.js data-300.txt
+> node readfile-buffering.js data-300.txt
+
+buffer.js:369
+    throw new Error('toString failed');
+    ^
+
+Error: toString failed
+    at Buffer.toString (buffer.js:369:11)
+
+# Ran out of memory (and exposed node bug).
 ```
+https://github.com/nodejs/node/issues/2767
 
 ```
-node readfile-buffering.js data-100.txt
+> node readfile-buffering.js data-100.txt
 ```
 
 ### Streaming
@@ -83,24 +93,31 @@ fs.createReadStream(filename)
 ### Read File with Streaming Demo
 
 ```
-node readfile-buffering.js data-0.txt
-cat transformed_data-0.txt
+> node readfile-buffering.js data-0.txt
+> cat transformed_data-0.txt
+# Success
 ```
 
 ```
-node readfile-buffering.js data-300.txt
+> node readfile-streaming.js data-100.txt
+# Success! 
 ```
 
 ```
-node readfile-buffering.js data-100.txt
+> node readfile-buffering.js data-300.txt
+# Success. Buffering couldn't handle this file
 ```
 
 ## Memory Usage
 
 Streams vs Buffers
 
-![image](https://cloud.githubusercontent.com/assets/43438/10109839/25d167d2-63fc-11e5-8b28-4bf7bfb46543.png)
+![image](https://cloud.githubusercontent.com/assets/43438/10110410/9ce9552a-63ff-11e5-82b0-868ff0dbbee8.png)
 
+1. Streaming reading 800MB
+2. Streaming reading 300MB
+3. Streaming reading 100MB
+4. Buffered reading 100MB
 
 ## Memory Usage vs Throughput
 
@@ -123,6 +140,18 @@ fs.createReadStream(filename, {
 .pipe(fs.createWriteStream(`transformed_${filename}`))
 
 ```
+
+## Memory Usage vs Throughput
+
+![image](https://cloud.githubusercontent.com/assets/43438/10110497/2b918d9c-6400-11e5-99c9-16fbd07a9b0c.png)
+
+1. Streaming reading 100MB with high water mark set to 1 byte
+2. Streaming reading 100MB with high water mark set to 32kb
+3. Streaming reading 100MB with high water mark set to 32kb & a console.log on each chunk
+4. Streaming reading 800MB
+5. Streaming reading 300MB
+6. Streaming reading 100MB
+7. Buffered reading 100MB
 
 ## Accidental Streams
 
